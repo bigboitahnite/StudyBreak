@@ -1,0 +1,120 @@
+.games-page {
+  max-width: 1200px; margin: 0 auto; padding: 2rem;
+}
+
+.games-header {
+  text-align: center; margin-bottom: 2.5rem;
+}
+.games-header h1 {
+  font-size: 2.5rem; font-weight: 900; letter-spacing: -1px;
+  margin-bottom: 0.4rem;
+}
+.games-header p { color: var(--muted); font-size: 1rem; }
+
+.games-controls {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+  margin-bottom: 2rem;
+}
+
+.category-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1;
+}
+
+.cat-tab {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); padding: 0.4rem 0.9rem; border-radius: 8px;
+  font-family: inherit; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.cat-tab:hover { color: var(--text); border-color: var(--accent); }
+.cat-tab.active {
+  background: rgba(0,212,255,0.1); border-color: var(--accent);
+  color: var(--accent);
+}
+
+.search-input { max-width: 240px; }
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+
+.game-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  text-decoration: none; color: var(--text);
+  transition: all 0.25s;
+  animation: fadeUp 0.4s ease both;
+  display: flex; flex-direction: column;
+}
+.game-card:hover {
+  border-color: var(--game-color, var(--accent));
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.game-thumb {
+  height: 120px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.game-emoji { font-size: 3rem; position: relative; z-index: 1; }
+.game-glow {
+  position: absolute; width: 80px; height: 80px; border-radius: 50%;
+  opacity: 0.15; filter: blur(20px);
+}
+
+.game-info { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.game-title-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+.game-title-row h3 { font-size: 1rem; font-weight: 700; }
+
+.game-info p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; flex: 1; }
+
+.play-btn {
+  color: var(--accent); font-weight: 700; font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.no-results {
+  grid-column: 1/-1; text-align: center; padding: 4rem;
+  color: var(--muted);
+}
+.no-results span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+/* FAVORITES */
+.games-controls-top {
+  display: flex; gap: 0.7rem; align-items: center; width: 100%;
+}
+
+.fav-filter-btn {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); padding: 0.4rem 0.9rem; border-radius: 8px;
+  font-family: inherit; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.fav-filter-btn:hover { color: #fbbf24; border-color: #fbbf24; }
+.fav-filter-btn.active { background: rgba(251,191,36,0.12); border-color: #fbbf24; color: #fbbf24; }
+
+.fav-count {
+  background: #fbbf24; color: #000;
+  border-radius: 99px; padding: 0.05rem 0.4rem;
+  font-size: 0.72rem; font-weight: 800;
+}
+
+.fav-btn {
+  position: absolute; top: 0.5rem; right: 0.5rem; z-index: 2;
+  background: rgba(0,0,0,0.5); border: none;
+  color: var(--muted); font-size: 1rem;
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; transition: all 0.15s;
+  backdrop-filter: blur(4px);
+}
+.fav-btn.faved { opacity: 1; color: #fbbf24; }
+.game-card:hover .fav-btn { opacity: 1; }
+.fav-btn:hover { color: #fbbf24; background: rgba(0,0,0,0.7); }
